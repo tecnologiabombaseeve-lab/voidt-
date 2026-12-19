@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>VOIDT — voidt-Slayer.01</title>
+<meta name="theme-color" content="#03050a"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/void.css"/>
+</head>
+<body>
+
+<!-- FUNDO VIVO -->
+<canvas id="core-canvas"></canvas>
+<div class="titanium-vignette"></div>
+<div class="shards" aria-hidden="true">
+  <span class="shard s1"></span><span class="shard s2"></span>
+  <span class="shard s3"></span><span class="shard s4"></span><span class="shard s5"></span>
+</div>
+
+<!-- SIDEBAR DE CONVERSAS -->
+<aside class="sidebar glass-broken" id="sidebar">
+  <button class="new-chat" id="btn-new-chat">
+    <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+    NOVA TRANSMISSÃO
+  </button>
+  <div class="rail-title">HISTÓRICO</div>
+  <div class="chat-list" id="chat-list"></div>
+  <div class="sidebar-foot">
+    <span class="mini-dot"></span> voidt-Slayer.01 · v3
+  </div>
+</aside>
+
+<!-- TOPBAR -->
+<header class="topbar glass-broken">
+  <div class="brand">
+    <button class="icon-glass burger" id="btn-burger" title="Menu">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+    </button>
+    <div class="core-mark"><i></i></div>
+    <div class="brand-text"><strong>VOIDT</strong><span class="id-tag">voidt-Slayer.01</span></div>
+  </div>
+  <nav class="topnav">
+    <button class="nav-btn active" data-view="chat"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg> Núcleo</button>
+    <button class="nav-btn" data-view="image"><svg viewBox="0 0 24 24"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5l3.5-4.5z"/></svg> Imagem</button>
+    <button class="nav-btn" data-view="video"><svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z"/></svg> Vídeo</button>
+    <button class="nav-btn" data-view="files"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg> Arquivos</button>
+    <button class="nav-btn" data-view="param"><svg viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5zm7.43-2.53c.04-.32.07-.64.07-.97 0-.33-.03-.66-.07-.97l2.11-1.65a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1a7.3 7.3 0 0 0-1.69-.98l-.38-2.65A.49.49 0 0 0 14 2h-4a.49.49 0 0 0-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1a.5.5 0 0 0-.61.22l-2 3.46a.5.5 0 0 0 .12.64L4.57 12c-.04.32-.07.65-.07.97 0 .33.03.66.07.97l-2.11 1.65a.5.5 0 0 0-.12.64l2 3.46c.13.24.41.32.65.22l2.49-1c.52.39 1.08.73 1.69.98l.38 2.65c.04.24.24.42.49.42h4c.25 0 .45-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.24.09.52 0 .65-.22l2-3.46a.5.5 0 0 0-.12-.64l-2.11-1.65z"/></svg> Parâmetro</button>
+  </nav>
+  <div class="top-hud">
+    <span class="chip" id="mode-chip">DIRECT</span>
+    <button class="icon-glass" id="btn-voice" title="Voz VOIDT">
+      <svg viewBox="0 0 24 24"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+    </button>
+    <span class="status-dot" id="status-dot"></span>
+  </div>
+</header>
+
+<!-- RAIL ESQUERDO: pipeline + parâmetros -->
+<aside class="rail-left glass-broken" id="rail-left">
+  <div class="rail-title">PIPELINE COGNITIVO</div>
+  <div class="stage-list">
+    <div class="stage" data-stage="decomp"><span class="stage-led"></span>DECOMPOSIÇÃO</div>
+    <div class="stage" data-stage="critic"><span class="stage-led"></span>CRÍTICA CÉTICA</div>
+    <div class="stage" data-stage="synth"><span class="stage-led"></span>SÍNTESE DO VAZIO</div>
+  </div>
+  <div class="rail-title">PARÂMETRO RACIONAL</div>
+  <div class="param-meter"><label>Densidade</label><div class="bar"><i style="--v:100%"></i></div></div>
+  <div class="param-meter"><label>Limiar do Vazio</label><div class="bar"><i style="--v:85%"></i></div></div>
+  <div class="param-meter"><label>Veto à Complacência</label><div class="bar"><i style="--v:100%"></i></div></div>
+  <div class="rail-title">CAPACIDADES</div>
+  <div class="cap-grid">
+    <span class="cap">📁 Upload</span><span class="cap">🖼️ Imagem</span>
+    <span class="cap">🎬 Vídeo</span><span class="cap">👁️ Vision</span>
+    <span class="cap">🔊 Voz</span><span class="cap">🎮 Sandbox</span>
+  </div>
+  <div class="rail-foot">MOTOR BRUTO: <em>[oculto]</em></div>
+</aside>
+
+<!-- VIEWS -->
+<main class="views" id="views">
+
+  <!-- VIEW CHAT -->
+  <section class="view active" data-view="chat">
+    <div class="stream" id="stream">
+      <div class="empty-state">
+        <div class="void-eye"><span></span></div>
+        <p>VOIDT ONLINE · mente única · a API é só o sangue.</p>
+        <div class="quick-actions">
+          <button class="qa" data-prompt="Crie um jogo 3D de mundo aberto com carros e física de drift">🎮 Jogo 3D mundo aberto</button>
+          <button class="qa" data-prompt="Gere uma imagem cyberpunk de uma cidade chuvosa à noite">🖼️ Gerar imagem</button>
+          <button class="qa" data-prompt="Crie um vídeo cinematográfico de uma floresta ao amanhecer">🎬 Gerar vídeo</button>
+          <button class="qa" data-prompt="Analise este arquivo e me explique">📁 Analisar arquivo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW IMAGEM -->
+  <section class="view" data-view="image">
+    <div class="panel glass-broken">
+      <h2 class="panel-title">VOIDT :: SÍNTESE DE IMAGEM</h2>
+      <textarea id="img-prompt" class="prompt-area" placeholder="Descreva a imagem… ex: cidade cyberpunk chuvosa, neon, reflexos, 8k"></textarea>
+      <div class="ctrl-row">
+        <label>Estilo
+          <select id="img-style">
+            <option value="">Neutro</option><option value="cinematic, dramatic lighting">Cinematográfico</option>
+            <option value="photorealistic, 8k">Fotorrealista</option><option value="anime style, vibrant">Anime</option>
+            <option value="oil painting, classical">Pintura a óleo</option><option value="3d render, octane">3D Render</option>
+            <option value="pixel art, retro">Pixel Art</option><option value="watercolor, soft">Aquarela</option>
+          </select>
+        </label>
+        <label>Proporção
+          <select id="img-ratio">
+            <option value="1024x1024">Quadrado 1:1</option><option value="1280x720">Paisagem 16:9</option>
+            <option value="720x1280">Retrato 9:16</option><option value="1024x768">Clássico 4:3</option>
+          </select>
+        </label>
+        <label>Seed <input type="number" id="img-seed" placeholder="aleatório" min="0"></label>
+        <label>Modelo
+          <select id="img-model"><option value="flux">Flux</option><option value="turbo">Turbo</option></select>
+        </label>
+      </div>
+      <button class="big-btn" id="btn-gen-image">⚡ SINTETIZAR IMAGEM</button>
+      <div class="gen-output" id="img-output"></div>
+      <div class="gallery-title">GALERIA VOIDT</div>
+      <div class="gallery" id="img-gallery"></div>
+    </div>
+  </section>
+
+  <!-- VIEW VÍDEO -->
+  <section class="view" data-view="video">
+    <div class="panel glass-broken">
+      <h2 class="panel-title">VOIDT :: SÍNTESE DE VÍDEO (storyboard procedural)</h2>
+      <textarea id="vid-prompt" class="prompt-area" placeholder="Descreva o vídeo… ex: floresta ao amanhecer, névoa, câmera lenta"></textarea>
+      <div class="ctrl-row">
+        <label>Frames
+          <select id="vid-frames"><option value="6">6</option><option value="8" selected>8</option><option value="12">12</option><option value="16">16</option></select>
+        </label>
+        <label>Duração/cena
+          <select id="vid-dur"><option value="2000">2s</option><option value="3000" selected>3s</option><option value="4000">4s</option></select>
+        </label>
+        <label>Proporção
+          <select id="vid-ratio"><option value="1280x720">16:9</option><option value="1024x1024">1:1</option><option value="720x1280">9:16</option></select>
+        </label>
+      </div>
+      <button class="big-btn" id="btn-gen-video">🎬 RENDERIZAR VÍDEO</button>
+      <div class="video-stage" id="vid-stage">
+        <canvas id="vid-canvas"></canvas>
+        <div class="video-controls hidden" id="vid-controls">
+          <button id="vid-play">▶</button>
+          <span id="vid-time">0:00</span>
+          <div class="vid-progress"><i id="vid-bar"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW ARQUIVOS -->
+  <section class="view" data-view="files">
+    <div class="panel glass-broken">
+      <h2 class="panel-title">VOIDT :: DEPÓSITO DE ARQUIVOS</h2>
+      <div class="dropzone" id="dropzone">
+        <svg viewBox="0 0 24 24"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+        <p>Arraste arquivos aqui ou <span class="link">clique para selecionar</span></p>
+        <small>Imagens, vídeos, áudios, PDF, código, texto, JSON, CSV, ZIP — até 100MB</small>
+        <input type="file" id="file-input" multiple hidden>
+      </div>
+      <div class="file-list" id="file-list"></div>
+    </div>
+  </section>
+
+  <!-- VIEW PARÂMETRO -->
+  <section class="view" data-view="param">
+    <div class="panel glass-broken">
+      <h2 class="panel-title">VOIDT :: KERNEL DE GOVERNO</h2>
+      <p class="panel-sub">O parâmetro racional fica ACIMA da API. Edite e o sistema passa a agir com base nele.</p>
+      <div class="param-grid" id="param-grid"></div>
+      <button class="big-btn" id="btn-save-param">💾 REINJETAR KERNEL</button>
+      <div class="param-preview"><pre id="param-json"></pre></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- DOCK DE ENTRADA -->
+<footer class="dock glass-broken">
+  <div class="attachments" id="attachments"></div>
+  <div class="stage-line" id="stage-line"></div>
+  <div class="composer">
+    <button class="icon-glass" id="btn-attach" title="Anexar arquivo">
+      <svg viewBox="0 0 24 24"><path d="M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H8.5v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v11.5a5.5 5.5 0 0 0 11 0V6z"/></svg>
+    </button>
+    <button class="icon-glass" id="btn-mic" title="Voz → texto">
+      <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg>
+    </button>
+    <textarea id="input" rows="1" placeholder="Transmita uma requisição…  /mode deep  /voice on  /image  /video"></textarea>
+    <button class="send-btn" id="btn-send">
+      <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+    </button>
+  </div>
+  <canvas id="voice-viz"></canvas>
+</footer>
+
+<!-- SANDBOX DE JOGOS -->
+<div id="game-sandbox" class="sandbox hidden">
+  <div class="sandbox-header">
+    <span class="sandbox-title">VOIDT :: SANDBOX</span>
+    <div class="sandbox-tools">
+      <button class="icon-glass" id="sandbox-reload" title="Recarregar"><svg viewBox="0 0 24 24"><path d="M17.65 6.35A8 8 0 1 0 19.73 14h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4z"/></svg></button>
+      <button class="icon-glass" id="sandbox-full" title="Tela cheia"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5z"/></svg></button>
+      <button class="sandbox-close" id="sandbox-close">✕</button>
+    </div>
+  </div>
+  <iframe id="sandbox-frame" sandbox="allow-scripts allow-same-origin allow-pointer-lock"></iframe>
+</div>
+
+<!-- MODAL PREVIEW -->
+<div class="modal hidden" id="modal">
+  <div class="modal-content glass-broken">
+    <button class="modal-close" id="modal-close">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<input type="file" id="attach-input" multiple hidden>
+
+<script src="js/void-anim.js"></script>
+<script src="js/void-voice.js"></script>
+<script src="js/void-media.js"></script>
+<script src="js/void-game.js"></script>
+<script src="js/void-core.js"></script>
+</body>
+</html>
